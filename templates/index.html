@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prompt Smell Detector</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🧠 Prompt Smell Detection System</h1>
+
+    <form method="POST">
+        <textarea name="prompt" placeholder="Enter your prompt here..." required></textarea>
+        <button type="submit">Analyze Prompt</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <h2>Analysis Result</h2>
+
+        <p><strong>Prompt Quality:</strong> {{ result.quality }}</p>
+
+        <p><strong>Detected Prompt Smells:</strong></p>
+        <ul>
+            {% for smell in result.smells %}
+                <li>{{ smell }}</li>
+            {% else %}
+                <li>No prompt smells detected ✅</li>
+            {% endfor %}
+        </ul>
+
+        <p><strong>Suggested Improved Prompt:</strong></p>
+        <div class="improved">{{ result.improved }}</div>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
